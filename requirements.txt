@@ -1,0 +1,17 @@
+# MCP Server
+mcp>=1.0.0
+
+# Web Framework
+fastapi>=0.100.0
+uvicorn>=0.23.0
+sse-starlette>=1.6.0
+
+# LangChain + Databricks (for custom-llm-app)
+langchain-databricks>=0.1.0
+langchain-core>=0.1.0
+
+# HTTP Client
+httpx>=0.24.0
+
+# Environment variables
+python-dotenv>=1.0.0
