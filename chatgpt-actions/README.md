@@ -31,6 +31,18 @@ python main.py
    - Add Action
    - Import from URL: `https://your-ngrok-url/openapi.json`
 
+### Hosted API Key Example
+
+Use `xquik-openapi.json` when you want a read-only hosted API example instead
+of the local food-products API. It demonstrates:
+
+- header API key authentication with `x-api-key`
+- imported OpenAPI actions that call a public HTTPS API
+- read-only social search, user search, and post lookup operations
+
+In ChatGPT, upload `xquik-openapi.json` as the action schema and set the API key
+in the action authentication settings.
+
 ## Endpoints
 
 | Endpoint | Method | Description |
