@@ -1,0 +1,161 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Xquik Read API",
+    "version": "1.0",
+    "description": "Read-only social search example for ChatGPT Actions with header API key authentication."
+  },
+  "servers": [
+    {
+      "url": "https://xquik.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/x/tweets/search": {
+      "get": {
+        "operationId": "searchTweets",
+        "summary": "Search posts",
+        "description": "Search public posts by keyword, phrase, or account query.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search query."
+          },
+          {
+            "name": "queryType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["Latest", "Top"],
+              "default": "Latest"
+            },
+            "description": "Sort order."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20
+            },
+            "description": "Maximum posts to return."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Post search results."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      }
+    },
+    "/api/v1/x/users/search": {
+      "get": {
+        "operationId": "searchUsers",
+        "summary": "Search users",
+        "description": "Search users by name or username.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "User search query."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Pagination cursor from a previous response."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User search results."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      }
+    },
+    "/api/v1/x/tweets/{id}": {
+      "get": {
+        "operationId": "lookupTweet",
+        "summary": "Look up a post",
+        "description": "Get a post by ID with author and engagement fields.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Post ID."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Post details."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "404": {
+            "description": "Post not found."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}
